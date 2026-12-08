@@ -30,7 +30,7 @@ module.exports = function (grunt) {
         "tilesource-iip": "IIP Tile Source",
         "tilesource-legacy": "Legacy Tile Source",
         "tilesource-zoomify": "Zoomify Tile Source",
-        "tilesource-zoomit": "ZoomHub (formerly zoom.it) Tile Source",
+        "tilesource-zoomhub": "ZoomHub (formerly zoom.it) Tile Source",
         "tilesource-image": "Image Tile Source",
         "tilesource-sequence": "Sequence Mode",
         "tilesource-collection": "Collection Mode",
@@ -159,6 +159,9 @@ module.exports = function (grunt) {
             make("www/license.html", buildRoot + "license/index.html", "License | ");
             // meta-refresh redirect; doesn't use base template
             grunt.file.copy("www/releases.html", buildRoot + "releases/index.html");
+            // meta-refresh redirect from the old tilesource-zoomit address
+            grunt.file.copy("www/tilesource-zoomit.html",
+                buildRoot + "examples/tilesource-zoomit/index.html");
         } catch (e) {
             // get the stacktrace
             console.error(e);
